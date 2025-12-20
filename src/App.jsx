@@ -3,7 +3,7 @@ import Favourites from "./pages/Favourites.jsx";
 import Home from "./pages/Home";
 import { Routes, Route } from "react-router-dom";
 import { MovieProvider } from "./context/MovieContext";
-import NavBar from "./MovieCard/NavBar";
+import NavBar from "./MovieCard/Navbar.jsx";
 import MovieDetails from "./pages/MovieDetails.jsx";
 
 function App() {
