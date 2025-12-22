@@ -59,7 +59,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: spin 1.2s linear infinite;
+  animation: spin 1.5s linear infinite;
 }
 
 
@@ -87,7 +87,14 @@
   font-size: 1.2rem;
   line-height: 1.6;
 }
-
+.error-message {
+  text-align: center;
+  padding: 2rem;
+  background-color: rgba(255, 0, 0, 0.1);
+  border-radius: 8px;
+  margin: 2rem auto;
+  max-width: 600px;
+}
 
 
 @media (max-width: 800px) {

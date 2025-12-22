@@ -70,7 +70,7 @@ function Home() {
         </div>
       ) : (
         <>
-          {movies.length === 0 ? (
+          {movies.length === 0 && !error ? (
                 <div className="search-empty">
                     <h2>No Movies found</h2>
                     <p>Please try another search.</p>

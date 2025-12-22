@@ -5,19 +5,17 @@ const MovieContext = createContext()
 export const useMovieContext = () => useContext(MovieContext)
 
 export const MovieProvider = ({children}) => {
-    const [favorites, setFavorites] = useState([])
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [favorites, setFavorites] = useState(() => {
+    const storedFavs = localStorage.getItem("favorites");
+    return storedFavs ? JSON.parse(storedFavs) : [];
+  });
 
-    useEffect(() => {
-        const storedFavs = localStorage.getItem("favorites")
+     useEffect(() => {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+  }, [favorites]);
 
-        if (storedFavs) setFavorites(JSON.parse(storedFavs))
-    }, [])
-
-    useEffect(() => {
-        localStorage.setItem('favorites', JSON.stringify(favorites))
-    }, [favorites])
 
     const addToFavorites = (movie) => {
         setFavorites(prev => [...prev, movie])
